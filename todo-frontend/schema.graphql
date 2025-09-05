@@ -1,0 +1,40 @@
+enum TaskStatus {
+  PENDING
+  COMPLETED
+}
+
+type Task {
+  """The unique identifier of the task"""
+  id: UUID!
+  """The title of the task"""
+  title: String!
+  """The description of the task"""
+  description: String
+  """The status of the task (Pending or Completed)"""
+  status: TaskStatus!
+  """When the task was created"""
+  createdAt: DateTime!
+  """When the task was completed, if completed"""
+  completedAt: DateTime
+}
+
+type Query {
+  """Gets all tasks"""
+  tasks: [Task!]!
+  """Gets a task by ID"""
+  task(id: UUID!): Task
+}
+
+type Mutation {
+  """Creates a new task"""
+  createTask(title: String!, description: String): Task!
+  """Updates an existing task"""
+  updateTask(id: UUID!, title: String!, description: String!, status: TaskStatus!): Task!
+  """Updates task status"""
+  updateTaskStatus(id: UUID!, status: TaskStatus!): Task!
+  """Deletes a task"""
+  deleteTask(id: UUID!): Boolean!
+}
+
+scalar UUID
+scalar DateTime
